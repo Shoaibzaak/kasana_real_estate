@@ -72,32 +72,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* SECTORS PREVIEW */}
-      <section className="bg-ink text-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
-          <div className="text-center max-w-2xl mx-auto">
-            <p className="text-gold-300 font-bold tracking-[0.3em] text-xs">SECTOR PRICE RANGES</p>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold">DHA Gujranwala Sectors</h2>
-            <p className="mt-3 text-neutral-400">Indicative asking ranges. Confirm the live rate with us before paying anything.</p>
-            <div className="gold-line w-40 mx-auto mt-5" />
-          </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {sectors.slice(0, 8).map((s) => (
-              <article key={s.sector} className="rounded-2xl bg-white/5 border border-gold-500/25 p-5">
-                <h3 className="font-extrabold text-gold-300">{s.sector}</h3>
-                <p className="text-xs text-neutral-400 mt-1">{s.sizes}</p>
-                <p className="text-sm mt-2 leading-relaxed">{s.priceNote}</p>
-              </article>
-            ))}
-          </div>
-          <div className="text-center mt-9">
-            <Link href="/dha-sectors" className="inline-block rounded-full bg-gold-500 text-ink font-extrabold px-7 py-3 hover:bg-gold-400 transition">
-              See All 16 Sectors &amp; Rates
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* MAP */}
       <section id="map" className="mx-auto max-w-6xl scroll-mt-32 px-4 py-14 sm:py-20">
         <SectionTitle kicker="DHA GUJRANWALA MAP" title="Explore DHA Gujranwala on the Map"
