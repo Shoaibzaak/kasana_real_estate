@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { agency, plots, waLink } from "@/data/site";
-import { PlotCard } from "@/components/ui";
+import { PlotsTable } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Plots for Sale in DHA Gujranwala | Kasana Real Estate",
@@ -21,9 +21,7 @@ export default function PlotsForSale() {
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {plots.map((p) => <PlotCard key={p.id} plot={p} />)}
-        </div>
+        <PlotsTable plots={plots} />
         <div className="mt-12 rounded-2xl bg-ink text-white p-7 text-center">
           <h2 className="text-2xl font-extrabold">Don&apos;t see your budget or sector?</h2>
           <p className="mt-2 text-neutral-300">New options come in daily. Tell us what you need and we will find it.</p>

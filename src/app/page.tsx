@@ -4,7 +4,7 @@ import { agency, plots, services, waLink } from "@/data/site";
 import { getSectors } from "@/lib/prices";
 import { getLatestVideos } from "@/lib/youtube";
 import DhaLeafletMap from "@/components/DhaLeafletMap";
-import { PlotCard, SectionTitle } from "@/components/ui";
+import { PlotsTable, SectionTitle } from "@/components/ui";
 
 export const revalidate = 3600;
 
@@ -111,8 +111,8 @@ export default async function Home() {
       <section className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
         <SectionTitle kicker="PLOTS FOR SALE" title="Featured Plots in DHA Gujranwala"
           text="A first look at available options. Message us on WhatsApp for the full current list in your budget." />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p) => <PlotCard key={p.id} plot={p} />)}
+        <div className="mt-10">
+          <PlotsTable plots={featured} />
         </div>
         <div className="text-center mt-9">
           <Link href="/plots-for-sale" className="inline-block rounded-full bg-ink text-gold-300 font-extrabold px-7 py-3 hover:bg-coal transition">

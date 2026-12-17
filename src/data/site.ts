@@ -44,6 +44,40 @@ export const sectors: Sector[] = [
   { sector: "Commercial Zone 3", sizes: "4 Marla", priceNote: "4 Marla PKR 2.35–3.5 crore", note: "Commercial zone plots." },
 ];
 
+/** Approximate sector centre coordinates (same positions as the gold pins
+ *  on the home Leaflet map) — used for the per-sector maps on /dha-sectors.
+ *  Markers are approximate; confirm exact plot location before visiting. */
+export const sectorCoords: Record<string, { lat: number; lon: number }> = {
+  "Sector A": { lat: 32.2945, lon: 74.135 },
+  "Sector B": { lat: 32.2745, lon: 74.145 },
+  "Sector C": { lat: 32.294, lon: 74.12 },
+  "Sector D": { lat: 32.286, lon: 74.128 },
+  "Sector E": { lat: 32.282, lon: 74.138 },
+  "Sector G": { lat: 32.293, lon: 74.108 },
+  "Sector H": { lat: 32.288, lon: 74.118 },
+  "Sector J": { lat: 32.284, lon: 74.148 },
+  "Sector K": { lat: 32.293, lon: 74.095 },
+  "Sector L": { lat: 32.284, lon: 74.098 },
+  "Sector M": { lat: 32.273, lon: 74.13 },
+  "Sector Q": { lat: 32.273, lon: 74.1 },
+  "Executive Block": { lat: 32.283, lon: 74.133 },
+  "Commercial Zone 1": { lat: 32.292, lon: 74.14 },
+  "Commercial Zone 2 North": { lat: 32.281, lon: 74.1445 },
+  "Commercial Zone 2 South": { lat: 32.276, lon: 74.1425 },
+  "Commercial Zone 2": { lat: 32.2785, lon: 74.1435 },
+  "Commercial Zone 3": { lat: 32.2815, lon: 74.13 },
+};
+
+export const DHA_CENTRE = { lat: 32.2856, lon: 74.1229 };
+
+export function coordsForSector(name: string): { lat: number; lon: number } {
+  if (sectorCoords[name]) return sectorCoords[name];
+  const key = Object.keys(sectorCoords).find(
+    (k) => name.startsWith(k) || k.startsWith(name)
+  );
+  return key ? sectorCoords[key] : DHA_CENTRE;
+}
+
 export interface Plot {
   id: string;
   title: string;
