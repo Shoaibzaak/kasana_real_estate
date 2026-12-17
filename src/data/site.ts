@@ -8,6 +8,8 @@ export const agency = {
   email: "junaidashiq635@gmail.com",
   youtubeVideoId: "YeONtQ-bWQs",
   youtubeUrl: "https://youtu.be/YeONtQ-bWQs",
+  youtubeChannelId: "UCoKproQRiXPwUvr5Z3p7QpA",
+  youtubeChannelUrl: "https://www.youtube.com/@Kasanarealestate-i9l",
   area: "DHA Gujranwala",
 };
 

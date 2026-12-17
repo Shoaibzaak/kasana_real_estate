@@ -18,7 +18,8 @@ export function Logo({ size = 52 }: { size?: number }) {
 export function Header() {
   const nav = [
     ["Home", "/"], ["Plots for Sale", "/plots-for-sale"],
-    ["DHA Sectors", "/dha-sectors"], ["Contact", "/contact"],
+    ["DHA Sectors", "/dha-sectors"], ["Map", "/#map"],
+    ["Videos", "/#videos"], ["Contact", "/contact"],
   ] as const;
   return (
     <header className="sticky top-0 z-40 bg-ink text-white shadow-lg">
@@ -43,9 +44,9 @@ export function Header() {
           Call Now
         </a>
       </div>
-      <nav className="md:hidden flex justify-around border-t border-white/10 py-2 text-[13px] font-medium">
+      <nav className="md:hidden flex justify-between gap-1 border-t border-white/10 px-3 py-2 text-[12px] font-medium whitespace-nowrap overflow-x-auto">
         {nav.map(([label, href]) => (
-          <Link key={href} href={href} className="hover:text-gold-300 px-1">{label}</Link>
+          <Link key={href} href={href} className="hover:text-gold-300">{label}</Link>
         ))}
       </nav>
     </header>
@@ -68,7 +69,7 @@ export function Footer() {
             <li><Link href="/plots-for-sale" className="hover:text-gold-300">Plots for Sale</Link></li>
             <li><Link href="/dha-sectors" className="hover:text-gold-300">DHA Sectors &amp; Rates</Link></li>
             <li><Link href="/contact" className="hover:text-gold-300">Contact Us</Link></li>
-            <li><a href={agency.youtubeUrl} target="_blank" rel="noreferrer" className="hover:text-gold-300">Watch on YouTube</a></li>
+            <li><a href={agency.youtubeChannelUrl} target="_blank" rel="noreferrer" className="hover:text-gold-300">Watch on YouTube</a></li>
           </ul>
         </div>
         <div>

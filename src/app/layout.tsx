@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Header, Footer, WhatsAppFloat } from "@/components/ui";
+import ChatAssistant from "@/components/ChatAssistant";
+import { getSectors } from "@/lib/prices";
 
 export const metadata: Metadata = {
   title: "Kasana Real Estate | DHA Gujranwala Plots & Sector Rates",
@@ -16,13 +18,15 @@ export const metadata: Metadata = {
   icons: { icon: "/logo.jpg", shortcut: "/logo.jpg", apple: "/logo.jpg" },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const sectors = await getSectors();
   return (
     <html lang="en">
       <body className="font-sans">
         <Header />
         <main>{children}</main>
         <Footer />
+        <ChatAssistant sectors={sectors} />
         <WhatsAppFloat />
       </body>
     </html>

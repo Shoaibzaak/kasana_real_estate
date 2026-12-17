@@ -2,12 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { agency, plots, services, waLink } from "@/data/site";
 import { getSectors } from "@/lib/prices";
+import { getLatestVideos } from "@/lib/youtube";
+import DhaLeafletMap from "@/components/DhaLeafletMap";
 import { PlotCard, SectionTitle } from "@/components/ui";
 
 export const revalidate = 3600;
 
 export default async function Home() {
   const sectors = await getSectors();
+  const videos = await getLatestVideos(6);
+  const [latestVideo, ...moreVideos] = videos;
   const featured = plots.filter((p) => p.featured);
   return (
     <>
@@ -94,6 +98,15 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* MAP */}
+      <section id="map" className="mx-auto max-w-6xl scroll-mt-32 px-4 py-14 sm:py-20">
+        <SectionTitle kicker="DHA GUJRANWALA MAP" title="Explore DHA Gujranwala on the Map"
+          text="Sectors A to Q, Executive Block and the commercial zones — tap any marker to see plot sizes and indicative prices for that sector." />
+        <div className="mt-10">
+          <DhaLeafletMap sectors={sectors} />
+        </div>
+      </section>
+
       {/* FEATURED PLOTS */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
         <SectionTitle kicker="PLOTS FOR SALE" title="Featured Plots in DHA Gujranwala"
@@ -140,28 +153,47 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* VIDEOS — at the END, as requested */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
-        <SectionTitle kicker="WATCH" title="Our Videos"
-          text="See DHA Gujranwala and our latest updates on video. More videos will be added here." />
+      {/* VIDEOS — latest from the Kasana YouTube channel, at the END as requested */}
+      <section id="videos" className="mx-auto max-w-6xl scroll-mt-32 px-4 py-14 sm:py-20">
+        <SectionTitle kicker="WATCH" title="Latest Videos"
+          text="Our newest DHA Gujranwala updates from the Kasana Real Estate YouTube channel — this section updates automatically when we upload." />
         <div className="mt-10 mx-auto max-w-3xl">
           <div className="relative w-full overflow-hidden rounded-2xl shadow-card border border-gold-500/30" style={{ aspectRatio: "16 / 9" }}>
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${agency.youtubeVideoId}`}
-              title="Kasana Real Estate — DHA Gujranwala video"
+              src={`https://www.youtube-nocookie.com/embed/${latestVideo.id}`}
+              title={latestVideo.title}
               className="absolute inset-0 h-full w-full"
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
           </div>
-          <p className="text-center mt-5">
-            <a href={agency.youtubeUrl} target="_blank" rel="noreferrer"
-              className="inline-block rounded-full bg-ink text-gold-300 font-bold px-6 py-3 hover:bg-coal transition">
-              Watch on YouTube
-            </a>
-          </p>
+          <h3 className="mt-4 text-center font-extrabold text-ink">{latestVideo.title}</h3>
         </div>
+        {moreVideos.length > 0 && (
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {moreVideos.map((v) => (
+              <a key={v.id} href={v.url} target="_blank" rel="noreferrer"
+                className="group overflow-hidden rounded-2xl bg-white shadow-card border border-gold-500/20">
+                <span className="relative block" style={{ aspectRatio: "16 / 9" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={v.thumbnail} alt={v.title} loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition group-hover:scale-105" />
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink/80 text-lg text-gold-400 ring-2 ring-gold-500/70">▶</span>
+                  </span>
+                </span>
+                <span className="block p-4 font-bold text-ink leading-snug">{v.title}</span>
+              </a>
+            ))}
+          </div>
+        )}
+        <p className="text-center mt-9">
+          <a href={agency.youtubeChannelUrl} target="_blank" rel="noreferrer"
+            className="inline-block rounded-full bg-ink text-gold-300 font-bold px-6 py-3 hover:bg-coal transition">
+            Watch More on YouTube
+          </a>
+        </p>
       </section>
     </>
   );

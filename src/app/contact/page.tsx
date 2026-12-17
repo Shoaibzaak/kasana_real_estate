@@ -35,7 +35,7 @@ export default function Contact() {
             </li>
             <li>
               <span className="block text-gold-300 font-bold tracking-wider text-xs">YOUTUBE</span>
-              <a href={agency.youtubeUrl} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">Watch our DHA Gujranwala video</a>
+              <a href={agency.youtubeChannelUrl} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">Watch our DHA Gujranwala video</a>
             </li>
           </ul>
           <a href={waLink("Assalam o Alaikum, I want information about DHA Gujranwala plots.")}
