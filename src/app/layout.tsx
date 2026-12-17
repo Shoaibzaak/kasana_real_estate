@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
 import { Header, Footer, WhatsAppFloat } from "@/components/ui";
-
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
 
 export const metadata: Metadata = {
   title: "Kasana Real Estate | DHA Gujranwala Plots & Sector Rates",
@@ -26,7 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={geistSans.variable}>
+      <body className="font-sans">
         <Header />
         <main>{children}</main>
         <Footer />
