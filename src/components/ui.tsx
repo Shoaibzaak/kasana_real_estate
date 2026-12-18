@@ -17,9 +17,9 @@ export function Logo({ size = 52 }: { size?: number }) {
 
 export function Header() {
   const nav = [
-    ["Home", "/"], ["Plots for Sale", "/plots-for-sale"],
-    ["DHA Sectors", "/dha-sectors"], ["Map", "/#map"],
-    ["Videos", "/#videos"], ["Contact", "/contact"],
+    ["Home", "/"], ["Plots", "/plots-for-sale"],
+    ["Sectors", "/dha-sectors"], ["Map", "/#map"],
+    ["About", "/about"], ["Videos", "/#videos"], ["Contact", "/contact"],
   ] as const;
   return (
     <header className="sticky top-0 z-40 bg-ink text-white shadow-lg">
@@ -66,6 +66,7 @@ export function Footer() {
         <div>
           <h3 className="text-white font-bold tracking-wide mb-3">Quick Links</h3>
           <ul className="space-y-2 text-sm">
+            <li><Link href="/about" className="hover:text-gold-300">About Us &amp; Our CEO</Link></li>
             <li><Link href="/plots-for-sale" className="hover:text-gold-300">Plots for Sale</Link></li>
             <li><Link href="/dha-sectors" className="hover:text-gold-300">DHA Sectors &amp; Rates</Link></li>
             <li><Link href="/contact" className="hover:text-gold-300">Contact Us</Link></li>

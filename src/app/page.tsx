@@ -4,6 +4,7 @@ import { agency, plots, services, waLink } from "@/data/site";
 import { getSectors } from "@/lib/prices";
 import { getLatestVideos } from "@/lib/youtube";
 import DhaLeafletMap from "@/components/DhaLeafletMap";
+import CeoAbout from "@/components/CeoAbout";
 import { PlotsTable, SectionTitle } from "@/components/ui";
 
 export const revalidate = 3600;
@@ -71,6 +72,9 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      {/* ABOUT / CEO */}
+      <CeoAbout />
 
       {/* MAP */}
       <section id="map" className="mx-auto max-w-6xl scroll-mt-32 px-4 py-14 sm:py-20">
