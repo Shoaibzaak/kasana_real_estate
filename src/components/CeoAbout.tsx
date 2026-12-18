@@ -6,7 +6,7 @@ import { agency, waLink } from "@/data/site";
  * About / CEO profile section — reused on the home page and /about.
  * Facts provided by the client: CEO of Kasana Real Estate, 10 years of
  * real estate business experience, leadership coach, motivational speaker.
- * CEO name was not provided, so the title is used as the heading.
+ * CEO name confirmed by the client: Junaid Ashiq Kasana.
  */
 export default function CeoAbout({ detailed = false }: { detailed?: boolean }) {
   return (
@@ -15,7 +15,7 @@ export default function CeoAbout({ detailed = false }: { detailed?: boolean }) {
         <div className="relative justify-self-center">
           <Image
             src="/ceo.jpg"
-            alt="CEO of Kasana Real Estate, DHA Gujranwala — leadership coach and motivational speaker with 10 years of real estate experience"
+            alt="Junaid Ashiq Kasana, CEO of Kasana Real Estate, DHA Gujranwala — leadership coach and motivational speaker with 10 years of real estate experience"
             width={640}
             height={640}
             className="h-72 w-72 rounded-3xl object-cover shadow-glow ring-4 ring-gold-500/60 sm:h-96 sm:w-96"
@@ -30,15 +30,15 @@ export default function CeoAbout({ detailed = false }: { detailed?: boolean }) {
             ABOUT KASANA REAL ESTATE
           </p>
           <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">
-            Meet the <span className="text-gold-400">CEO</span> of Kasana Real Estate
+            Meet <span className="text-gold-400">Junaid Ashiq Kasana</span>
           </h2>
           <p className="mt-2 font-semibold text-gold-300">
             CEO, Kasana Real Estate · DHA Gujranwala
           </p>
 
           <p className="mt-5 leading-relaxed text-neutral-300">
-            With 10 years of experience in the real estate business, the CEO of
-            Kasana Real Estate leads the company with one clear promise: honest
+            With 10 years of experience in the real estate business, Junaid Ashiq
+            Kasana leads Kasana Real Estate with one clear promise: honest
             guidance for every buyer and seller in DHA Gujranwala. From your
             first plot enquiry to the final transfer, our team explains each
             step in simple words — sector rates, possession, development

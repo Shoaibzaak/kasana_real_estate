@@ -5,13 +5,13 @@ import CeoAbout from "@/components/CeoAbout";
 import { SectionTitle } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "About Us & Our CEO | Kasana Real Estate, DHA Gujranwala",
+  title: "About Junaid Ashiq Kasana, CEO | Kasana Real Estate, DHA Gujranwala",
   description:
-    "Meet the CEO of Kasana Real Estate, DHA Gujranwala — 10 years of real estate business experience, leadership coach and motivational speaker. Honest guidance for buying and selling DHA Gujranwala plots. Call or WhatsApp +92 302 9293099.",
+    "Meet Junaid Ashiq Kasana, CEO of Kasana Real Estate, DHA Gujranwala — 10 years of real estate business experience, leadership coach and motivational speaker. Honest guidance for buying and selling DHA Gujranwala plots. Call or WhatsApp +92 302 9293099.",
   openGraph: {
-    title: "About Us & Our CEO | Kasana Real Estate, DHA Gujranwala",
+    title: "About Junaid Ashiq Kasana, CEO | Kasana Real Estate, DHA Gujranwala",
     description:
-      "10 years of real estate experience, leadership coaching and motivational speaking — honest guidance for DHA Gujranwala plots.",
+      "Junaid Ashiq Kasana, CEO of Kasana Real Estate — 10 years of real estate experience, leadership coaching and motivational speaking. Honest guidance for DHA Gujranwala plots.",
     type: "website",
     images: ["/ceo.jpg"],
   },
